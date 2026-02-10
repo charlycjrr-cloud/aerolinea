@@ -21,7 +21,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <p>
-            Note that if you turn on the Yii debugger, you should be able
+            Note that if you turn on the Yii debugger, you should be ableporsi acaso
             to view the mail message on the mail panel of the debugger.
             <?php if (Yii::$app->mailer->useFileTransport): ?>
                 Because the application is in development mode, the email is not sent but saved as
