@@ -13,7 +13,8 @@ use Yii;
  * @property int $aerolinea_id
  * @property string $numero_empleado
  * @property string $nombre
- * @property string $apellido
+ * @property string $apellido_paterno
+ * @property string $apellido_materno
  * @property string $puesto
  * @property string $fecha_contratacion
  * @property int|null $estado_id
@@ -51,12 +52,12 @@ class Empleados extends \yii\db\ActiveRecord
     {
         return [
             [['estado_id'], 'default', 'value' => 1],
-            [['usuario_id', 'aeropuerto_id', 'aerolinea_id', 'numero_empleado', 'nombre', 'apellido', 'puesto', 'fecha_contratacion'], 'required'],
+            [['usuario_id', 'aeropuerto_id', 'aerolinea_id', 'numero_empleado', 'nombre', 'apellido_paterno', 'apellido_materno', 'puesto', 'fecha_contratacion'], 'required'],
             [['usuario_id', 'aeropuerto_id', 'aerolinea_id', 'estado_id'], 'integer'],
             [['puesto'], 'string'],
             [['fecha_contratacion'], 'safe'],
             [['numero_empleado'], 'string', 'max' => 20],
-            [['nombre', 'apellido'], 'string', 'max' => 100],
+            [['nombre', 'apellido_paterno', 'apellido_materno'], 'string', 'max' => 50],
             ['puesto', 'in', 'range' => array_keys(self::optsPuesto())],
             [['numero_empleado'], 'unique'],
             [['usuario_id'], 'unique'],
@@ -76,7 +77,8 @@ class Empleados extends \yii\db\ActiveRecord
             'aerolinea_id' => 'Aerolinea ID',
             'numero_empleado' => 'Numero Empleado',
             'nombre' => 'Nombre',
-            'apellido' => 'Apellido',
+            'apellido_paterno' => 'Apellido Paterno',
+            'apellido_materno' => 'Apellido Materno',
             'puesto' => 'Puesto',
             'fecha_contratacion' => 'Fecha Contratacion',
             'estado_id' => 'Estado ID',

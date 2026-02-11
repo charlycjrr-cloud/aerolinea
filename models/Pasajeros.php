@@ -11,7 +11,8 @@ use Yii;
  * @property int|null $usuario_id
  * @property string $pasaporte
  * @property string $nombre
- * @property string $apellido
+ * @property string $apellido_paterno
+ * @property string $apellido_materno
  * @property string|null $fecha_nacimiento
  * @property int $nacionalidad_id
  * @property string|null $telefono
@@ -49,11 +50,11 @@ class Pasajeros extends \yii\db\ActiveRecord
             [['usuario_id', 'fecha_nacimiento', 'telefono', 'necesidad_especial'], 'default', 'value' => null],
             [['tipo_pasajero'], 'default', 'value' => 'adulto'],
             [['usuario_id', 'nacionalidad_id'], 'integer'],
-            [['pasaporte', 'nombre', 'apellido', 'nacionalidad_id'], 'required'],
+            [['pasaporte', 'nombre', 'apellido_paterno', 'apellido_materno', 'nacionalidad_id'], 'required'],
             [['fecha_nacimiento'], 'safe'],
             [['tipo_pasajero', 'necesidad_especial'], 'string'],
             [['pasaporte', 'telefono'], 'string', 'max' => 20],
-            [['nombre', 'apellido'], 'string', 'max' => 100],
+            [['nombre', 'apellido_paterno', 'apellido_materno'], 'string', 'max' => 50],
             ['tipo_pasajero', 'in', 'range' => array_keys(self::optsTipoPasajero())],
             [['pasaporte'], 'unique'],
             [['usuario_id'], 'unique'],
@@ -72,7 +73,8 @@ class Pasajeros extends \yii\db\ActiveRecord
             'usuario_id' => 'Usuario ID',
             'pasaporte' => 'Pasaporte',
             'nombre' => 'Nombre',
-            'apellido' => 'Apellido',
+            'apellido_paterno' => 'Apellido Paterno',
+            'apellido_materno' => 'Apellido Materno',
             'fecha_nacimiento' => 'Fecha Nacimiento',
             'nacionalidad_id' => 'Nacionalidad ID',
             'telefono' => 'Telefono',
